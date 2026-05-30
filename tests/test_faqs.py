@@ -10,7 +10,7 @@ import pytest
 _db = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
 _db.close()
 os.environ["DB_PATH"] = _db.name
-os.environ["ADMIN_API_KEY"] = "testkey"
+os.environ["ADMIN_API_KEY"] = "admin123"
 
 from fastapi.testclient import TestClient
 from app.main import app
