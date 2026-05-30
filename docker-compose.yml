@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: faq-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - faq-data:/app/data
+    environment:
+      DB_PATH: /app/data/faqs.db
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-admin123}
+    restart: unless-stopped
+
+volumes:
+  faq-data:
